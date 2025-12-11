@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: youtube-rag
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false  # Set manually in dashboard
+      - key: GITHUB_DATA_URL
+        sync: false  # Set manually in dashboard
